@@ -15,7 +15,7 @@ export function FocusCards({ cards }: { cards: Card[] }) {
           <Photo src={c.src} alt={c.title} className="h-56 w-full md:h-72" />
           <div className="flex flex-1 flex-col p-5 md:p-7">
             <div className="mb-2 h-1 w-10 rounded bg-gold md:mb-3" />
-            <h3 className="text-pd font-display text-xl font-bold leading-snug md:text-2xl">{c.title}</h3>
+            <h3 className="text-pd font-display text-xl font-bold leading-snug md:text-2xl max-md:text-base">{c.title}</h3>
             <p className="mt-2 text-base leading-relaxed text-ink/70">{c.d}</p>
           </div>
         </Link>))}

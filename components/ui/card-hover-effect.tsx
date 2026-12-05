@@ -19,7 +19,7 @@ export function HoverEffect({ items, className }: { items: Item[]; className?: s
             <Photo src={it.image} alt={it.title} className="aspect-[3/2] h-auto w-full object-contain" />
             <div className="flex flex-1 flex-col p-5 md:p-7">
               <span className="text-sm font-bold text-gold">{it.tag}</span>
-              <h3 className="mt-1 text-pd font-display text-xl font-bold leading-snug md:text-2xl">{it.title}</h3>
+              <h3 className="mt-1 text-pd font-display text-xl font-bold leading-snug md:text-2xl max-md:whitespace-nowrap max-md:text-base">{it.title}</h3>
               <p className="mt-1 text-sm italic text-v max-md:whitespace-nowrap md:text-base">{it.tagline}</p>
               <p className="mt-3 text-base leading-relaxed text-ink/70 md:mt-4">{it.description}</p>
               <span className="mt-auto inline-block pt-4 text-sm font-semibold text-p group-hover:text-gold">Learn more</span>
