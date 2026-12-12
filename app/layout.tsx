@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import { Montserrat, Inter } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CtaBanner from "@/components/CtaBanner";
+import HideOnHome from "@/components/HideOnHome";
 import FloatingActions from "@/components/FloatingActions";
 import "./globals.css";
 
-const display = Montserrat({ subsets: ["latin"], variable: "--f-display", weight: ["300", "500", "600", "700", "800", "900"], style: ["normal", "italic"] });
-const body = Inter({ subsets: ["latin"], variable: "--f-body" });
+// One typeface for the whole site: headings and body text share it.
+const font = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--f-body", weight: ["400", "500", "600", "700", "800"], style: ["normal", "italic"] });
 
 export const metadata: Metadata = {
   title: { default: "TRIBSHA | Tribe for Business Scalability, Honouring Aspirations", template: "%s | TRIBSHA" },
@@ -15,8 +16,8 @@ export const metadata: Metadata = {
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
-      <body><Header /><main>{children}</main><CtaBanner /><Footer /><FloatingActions /></body>
+    <html lang="en" className={font.variable}>
+      <body className="square-images square-cards square-buttons"><Header /><main>{children}</main><HideOnHome><CtaBanner /></HideOnHome><Footer /><FloatingActions /></body>
     </html>
   );
 }

@@ -1,4 +1,5 @@
-import { img } from "./images";
+import { img, home } from "./images";
+import type { Point } from "@/components/MarketJourney";
 export type Step = { t: string; d: string };
 export type Pillar = { slug: string; verb: string; name: string; line: string; intro: string; image: string; items: { t: string; d: string }[]; outcome: string;
   overview: string[]; approach: Step[]; fit: string[]; outcomes: string[] };
@@ -11,7 +12,7 @@ export const pillars: Pillar[] = [
       { t: "Strategic alliances", d: "Introduce partners, distributors and collaborators who share your direction." },
       { t: "Exhibitions and brand presence", d: "End-to-end exhibition handling, with branding and offline marketing." },
       { t: "Online and offline marketing", d: "One brand story carried across the field, the shelf and the screen." },
-      { t: "Sales growth partnership", d: "We work alongside your sales effort to turn reach into turnover and profitability." },
+      { t: "Sales that grow with you", d: "We work alongside your sales effort to turn reach into turnover and profitability." },
       { t: "Franchise network development", d: "Design and grow franchise and channel networks with consistent standards." },
       { t: "Market penetration", d: "Deepen presence in existing markets and turn reach into steady market growth." },
       { t: "Sustainable networking", d: "Relationships built to last, so every connection keeps creating value." },
@@ -79,7 +80,7 @@ export const pillars: Pillar[] = [
 export const sectors = [
   { slug: "agriculture", name: "Agriculture", image: img.farm, d: "Growers, producer groups and agri-enterprises building stable supply, better procurement and stronger market links." },
   { slug: "food-processing", name: "Food processing", image: img.produce, d: "Processors scaling capacity, quality systems and distribution, from raw material to finished product." },
-  { slug: "food-and-beverage", name: "Food and beverage", image: img.drinks, d: "Brands and manufacturers growing shelf presence, franchise reach and customer loyalty." },
+  { slug: "hospitality", name: "Hospitality", image: img.hospitality, fallback: img.exhibition, d: "Hotels, restaurants, cafes and caterers building a visible brand, loyal guests and consistent service." },
 ];
 
 export const journey = ["Aspiration", "Access", "Capability", "Discipline", "Prosperity"];
@@ -158,31 +159,31 @@ export const industries: Industry[] = [
       { label: "Supply", title: "Raw material and sourcing strategy", items: ["Raw material procurement strategy for cost and continuity", "Contract farming linkages for consistent quality"] },
       { label: "Excellence", title: "People and process", items: ["Audits of customer-related, sales and operating processes", "SOPs for production and quality", "Organisation design and people governance", "Market research on products and segments"] },
     ] },
-  { slug: "food-and-beverage", short: "Brands and manufacturers growing shelf presence", headline: "Shelf presence, loyal customers and an organisation ready to serve them.",
+  { slug: "hospitality", short: "Hotels, restaurants, cafes and caterers", headline: "Full tables, loyal guests and a standard of service that never slips.",
     overview: [
-      "In food and beverage, customers choose in seconds and loyalty is earned one experience at a time. We help brands and manufacturers be seen in the right places, offline and online, and stay consistent once customers arrive.",
-      "Our work spans activations, in-store and outdoor branding, franchise and delivery-platform networks, ingredient sourcing for consistent taste and quality, and the SOPs, policy and people governance that keep every outlet and every batch to standard.",
+      "In hospitality, a guest decides in the first few minutes and remembers for years. We help hotels, restaurants, cafes and caterers become easy to find, easy to choose and consistent to experience, whether the guest arrives through a booking platform or the front door.",
+      "Our work spans brand and venue presence, multi-outlet and franchise networks, supplier and ingredient sourcing that keeps the menu steady, and the SOPs, audits and people governance that deliver the same standard at every table and every shift.",
     ],
     challenges: [
-      { t: "Crowded shelves and screens", d: "Standing out takes a consistent story. We carry one brand across exhibitions, stores, social and delivery platforms." },
-      { t: "Consistency at scale", d: "Taste and service must hold as volume grows. Ingredient sourcing and SOPs keep quality steady." },
-      { t: "Channel complexity", d: "Franchise outlets, retail and delivery platforms all need standards. We design the network and the rules that govern it." },
-      { t: "Teams outgrowing structure", d: "Growth strains roles and reporting lines. Organisation design and people governance keep teams accountable." },
+      { t: "Being found and chosen", d: "Guests compare in seconds. We build one consistent brand story across the venue, the street, social media and booking platforms." },
+      { t: "Consistency across outlets and shifts", d: "Service and taste must hold as you add locations and staff. SOPs and audits keep the standard the same everywhere." },
+      { t: "Supply that keeps the menu steady", d: "Ingredient and supplies sourcing that protects quality, cost and availability through the seasons." },
+      { t: "Teams that grow with the business", d: "Hiring and rotas strain structure. Organisation design and people governance keep roles, ownership and standards clear." },
     ],
     programmes: [
-      { t: "Exhibition and Brand Presence Package", d: "Exhibition handling, brand activations and offline marketing that put the product in front of buyers." },
-      { t: "Franchise Network Blueprint", d: "Franchise model, standards manual and rollout plan for consistent outlets at every location." },
-      { t: "Market Entry Programme", d: "Assess new cities and segments, and line up partners and channels before launch." },
-      { t: "Procurement and Sourcing Programme", d: "Ingredient sourcing that protects taste, quality and cost across batches and seasons." },
-      { t: "SOP Library", d: "Outlet and production procedures that make quality and service repeatable." },
+      { t: "Brand and Venue Presence Package", d: "Brand identity, outdoor and in-venue branding, events and offline and online marketing that fill the room." },
+      { t: "Multi-outlet and Franchise Blueprint", d: "Operating model, standards manual and rollout plan for consistent outlets in every location." },
+      { t: "Market Entry Programme", d: "Assess new cities and guest segments, and line up partners and channels before opening." },
+      { t: "Procurement and Sourcing Programme", d: "Supplier and ingredient sourcing that protects menu quality, cost and continuity." },
+      { t: "Service SOP Library", d: "Front-of-house and kitchen procedures that make service and quality repeatable." },
     ],
-    outcome: "Brands with visible shelf presence, loyal customers and operations that deliver the same quality every time.",
-    name: "Food and beverage", image: img.drinks, d: "For brands and manufacturers: shelf presence, a loyal customer base and an organisation ready to serve it.",
+    outcome: "Venues that guests find easily, return to often and rely on for the same standard every time.",
+    name: "Hospitality", image: img.hospitality, d: "For hotels, restaurants, cafes and caterers: a visible brand, loyal guests and a team that delivers the same standard every time.",
     groups: [
-      { label: "Offline", title: "Presence on the ground", items: ["Exhibition handling and brand activations", "In-store and outdoor branding", "Offline marketing campaigns", "Franchise network development"] },
-      { label: "Online", title: "Presence on the screen", items: ["Online brand building and social presence", "Digital marketing campaigns", "Delivery platform and e-commerce presence"] },
-      { label: "Supply", title: "Raw material and sourcing strategy", items: ["Raw material procurement for consistent taste and quality", "Contract farming linkages for key ingredients"] },
-      { label: "Excellence", title: "People and process", items: ["Audits of customer-related, sales and operating processes", "SOPs, policy and structure", "People governance framework and alignment", "Market research on customers and trends"] },
+      { label: "Offline", title: "Presence on the ground", items: ["Brand identity and venue branding", "Events, promotions and offline marketing", "Multi-outlet and franchise network development"] },
+      { label: "Online", title: "Presence on the screen", items: ["Online brand building and social presence", "Digital marketing campaigns", "Booking and delivery platform presence"] },
+      { label: "Supply", title: "Sourcing and supplier strategy", items: ["Ingredient and supplies procurement for a steady menu", "Local sourcing linkages for key produce"] },
+      { label: "Excellence", title: "People and process", items: ["Audits of guest-facing, sales and operating processes", "SOPs, policy and structure", "People governance framework and alignment", "Market research on guests and trends"] },
     ] },
 ];
 
@@ -199,3 +200,36 @@ export const excellenceDetail: Detail[] = [
   { t: "Alignment", d: "Internal processes are aligned to what customers and the market expect, so the business responds to the market faster and more consistently.", chips: ["Internal processes", "Aligned to the market", "Market response"] },
   { t: "Foundations", d: "The structures that make performance repeatable: documented SOPs, clear policy, and an organisation design that fits the size and stage of the business.", chips: ["SOPs", "Policy", "Structure and organisation design"] },
 ];
+
+// Business growth and Business excellence: same cards on the home page and the About page.
+export const growthJourney = {
+  title: "Business growth",
+  lead: "We work beside your sales effort to open new markets, build lasting networks and turn reach into turnover.",
+  points: [
+    { title: "Reach", desc: "Get in front of the right markets and build relationships that last.", steps: ["New markets", "Strategy", "Sustainable networking"], image: home.growthReach, fallback: img.exhibition },
+    { title: "Depth", desc: "Win more customers and a bigger share in the markets you enter.", steps: ["Market penetration", "Market growth"], image: home.growthDepth, fallback: img.strategy },
+    { title: "Return", desc: "Turn that presence into sales, profit and turnover.", steps: ["Sales", "Profitability and turnover"], image: home.growthReturn, fallback: img.food },
+    { title: "Channels", tag: "How we get there", desc: "The routes that carry you through all three stages.", steps: ["Exhibitions and branding", "Franchise network", "Online and offline marketing"], image: home.growthChannels, fallback: img.handshake },
+  ] as Point[],
+};
+export const excellenceJourney = {
+  title: "Business excellence",
+  lead: "We strengthen the people and processes that serve your customers, so the business responds faster and performs consistently.",
+  points: [
+    { title: "People", desc: "Align your people to the business and give them a clear framework to lead and be held to account.", steps: ["People alignment", "People governance framework"], image: home.excellencePeople, fallback: img.team },
+    { title: "Process", desc: "Make the way work gets done clear, measured and consistently executed.", steps: ["Process execution", "Audits", "Strategic initiatives"], image: home.excellenceProcess, fallback: img.meeting },
+    { title: "Alignment", desc: "Bring internal processes in step with the market, so the business responds faster.", steps: ["Internal processes", "Aligned to the market", "Market response"], image: home.excellenceAlignment, fallback: img.strategy },
+    { title: "Foundations", tag: "What holds it together", desc: "The structure that keeps performance repeatable.", steps: ["SOPs", "Policy", "Structure and organisation design"], image: home.excellenceFoundations, fallback: img.building },
+  ] as Point[],
+};
+
+// Founder shown on the About page. The section stays hidden until a name is filled in.
+// Photo: save it as /public/images/founder.webp (portrait, 4:5).
+export const founder = {
+  name: "Shashi Singh",
+  role: "Founder | TRIBSHA",
+  tagline: "A business growth professional driven by relationships, opportunities and execution.",
+  bio: [] as string[], // optional extra paragraphs
+  quote: "My journey has been shaped by diverse experiences, industries and people. I believe in bringing the right stakeholders together, understanding ground-level realities and converting opportunities into structured, sustainable business outcomes.",
+  photo: true,         // photo: /public/images/founder.webp (4:5)
+};

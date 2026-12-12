@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import Photo from "@/components/Photo";
 import { cn } from "@/lib/utils";
 
-type Item = { title: string; description: string; link: string; tag: string; tagline: string; image: string };
+type Item = { title: string; description: string; link: string; tag: string; tagline: string; image: string; fallback?: string };
 export function HoverEffect({ items, className }: { items: Item[]; className?: string }) {
   const [hovered, setHovered] = useState<number | null>(null);
   return (
@@ -16,7 +16,7 @@ export function HoverEffect({ items, className }: { items: Item[]; className?: s
             {hovered === i && <motion.span className="absolute inset-0 block rounded-3xl bg-v/20" layoutId="hoverBg" initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { duration: 0.15 } }} exit={{ opacity: 0, transition: { duration: 0.15, delay: 0.2 } }} />}
           </AnimatePresence>
           <div className="relative z-20 flex flex-1 flex-col overflow-hidden rounded-2xl border border-pd/10 bg-white shadow-md">
-            <Photo src={it.image} alt={it.title} className="aspect-[3/2] h-auto w-full object-contain" />
+            <Photo src={it.image} fallback={it.fallback} alt={it.title} className="aspect-[3/2] h-auto w-full object-contain" />
             <div className="flex flex-1 flex-col p-5 md:p-7">
               <span className="text-sm font-bold text-gold">{it.tag}</span>
               <h3 className="mt-1 text-pd font-display text-xl font-bold leading-snug md:text-2xl max-md:whitespace-nowrap max-md:text-base">{it.title}</h3>

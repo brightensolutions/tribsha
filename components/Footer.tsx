@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { shell } from "./Section";
-import { ArrowIcon, MailIcon, PhoneIcon, PinIcon } from "./Icons";
+import { ArrowIcon, MailIcon, PhoneIcon } from "./Icons";
 import { pillars, industries } from "@/lib/content";
 import { site } from "@/lib/site";
 
@@ -14,7 +14,7 @@ export default function Footer() {
     <footer className="bg-gradient-to-b from-white via-lav/60 to-lav pb-5 pt-8 md:pb-8 md:pt-16">
       <div className={shell}>
         <div className="flex flex-col items-start justify-between gap-3 md:flex-row md:items-center md:gap-8">
-          <Link href="/" aria-label="TRIBSHA home"><Image src="/logo.png" alt="TRIBSHA" width={1077} height={361} className="h-16 w-auto mix-blend-multiply md:h-20" /></Link>
+          <Link href="/" aria-label="TRIBSHA home"><Image src="/logo.png" alt="TRIBSHA" width={1400} height={416} className="h-14 w-auto md:h-16" /></Link>
           <p className="font-display text-lg font-medium leading-snug text-pd md:whitespace-nowrap md:text-2xl">Together, we scale aspirations.</p>
           <Link href="/contact" className="group inline-flex items-center gap-4 rounded-full border-2 border-pd/25 py-1.5 pl-6 pr-1.5 text-base font-semibold text-pd transition hover:border-pd hover:bg-white">
             Join the tribe
@@ -24,10 +24,6 @@ export default function Footer() {
 
         <div className="mt-5 grid grid-cols-2 gap-x-6 gap-y-5 rounded-2xl border border-pd/10 bg-white/70 p-5 shadow-sm backdrop-blur md:mt-10 md:gap-10 md:rounded-3xl md:p-8 lg:grid-cols-[1.5fr_0.8fr_1.2fr_1.2fr] lg:p-10">
           <div className="col-span-2 grid content-start gap-3 md:col-span-1 md:gap-6">
-            <div>
-              <p className={label}>Address</p>
-              <p className="mt-1 flex gap-2 text-[15px] md:mt-2 leading-relaxed text-ink/80"><PinIcon className="mt-1 h-4 w-4 shrink-0 text-gold" />{site.address}</p>
-            </div>
             <div>
               <p className={label}>Phone</p>
               <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="mt-1 flex items-center gap-2 text-[15px] text-ink/80 transition hover:text-p md:mt-2"><PhoneIcon className="h-4 w-4 shrink-0 text-gold" />{site.phone}</a>

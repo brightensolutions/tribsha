@@ -5,3 +5,36 @@ html{scroll-behavior:smooth}
 body{@apply bg-iv text-ink font-sans antialiased}
 :focus-visible{outline:3px solid #D6A044;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.animate-spotlight{opacity:1!important;transform:translate(-50%,-40%)!important}}
+
+/* Square images: remove the "square-images" class from <body> in app/layout.tsx to bring rounded corners back. */
+.square-images img,
+.square-images [role="img"],
+.square-images .overflow-hidden:has(img),
+.square-images .img-frame{border-radius:0!important}
+
+/* Square cards: every card, panel and box loses its rounded corners. Buttons, pills, dots and icon circles
+   (rounded-full) stay round. Remove the "square-cards" class from <body> in app/layout.tsx to undo. */
+.square-cards .rounded,
+.square-cards .rounded-md,
+.square-cards .rounded-lg,
+.square-cards .rounded-xl,
+.square-cards .rounded-2xl,
+.square-cards .rounded-3xl,
+.square-cards [class*="rounded-["],
+.square-cards [class*="rounded-t-"],
+.square-cards [class*="rounded-b-"]{border-radius:0!important}
+
+/* Square buttons: every button and link-button (and the round parts inside them, such as the arrow circle
+   and the tab pill) loses its rounded corners. Tiny dots stay round. Remove "square-buttons" from <body> to undo. */
+.square-buttons a.rounded-full,
+.square-buttons button.rounded-full,
+.square-buttons summary.rounded-full,
+.square-buttons a .rounded-full:not([class*="h-1.5"]),
+.square-buttons button .rounded-full:not([class*="h-1.5"]){border-radius:0!important}
+/* With square buttons, turn the icon instead of the box (a turned square would look like a diamond). */
+.square-buttons .group:hover .group-hover\:-rotate-45.rounded-full{--tw-rotate:0deg}
+.square-buttons .group-hover\:-rotate-45.rounded-full svg{transition:transform .3s}
+.square-buttons .group:hover .group-hover\:-rotate-45.rounded-full svg{transform:rotate(-45deg)}
+.square-buttons button .rotate-45.rounded-full{--tw-rotate:0deg}
+.square-buttons button .rotate-45.rounded-full svg{transform:rotate(45deg)}
+.square-buttons [role="tablist"].rounded-full{border-radius:0!important}

@@ -48,7 +48,7 @@ export function GrowthCards() {
 export default function GrowthPartner() {
   return (
     <Section>
-      <Heading split title="Your growth partner, in the market and inside the business." sub="We grow your sales and market reach, and we strengthen the people and processes that serve it. Both sides move together." />
+      <Heading split title="In the market, and inside the business." sub="We grow your sales and market reach, and we strengthen the people and processes that serve it. Both sides move together." />
       <GrowthCards />
     </Section>
   );

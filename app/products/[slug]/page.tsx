@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Photo from "@/components/Photo";
-import PageHero from "@/components/PageHero";
-import GroupGrid from "@/components/GroupGrid";
-import OutcomeBand from "@/components/OutcomeBand";
-import { Section, Heading, h2 } from "@/components/Section";
+import IndustryBanner from "@/components/IndustryBanner";
+import FeatureSlider from "@/components/FeatureSlider";
+import { Section, Heading, h2, subhead } from "@/components/Section";
+import { CardSpotlight } from "@/components/ui/card-spotlight";
+import { Card3D } from "@/components/ui/3d-card";
+import { ProgrammeList } from "@/components/ui/programme-list";
+import { OfferTabs } from "@/components/ui/offer-tabs";
+import { home } from "@/lib/images";
 import { industries, products } from "@/lib/content";
+import { industryMedia } from "@/lib/industryMedia";
 
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() { return industries.map((x) => ({ slug: x.slug })); }
@@ -19,59 +24,66 @@ export default async function IndustryPage({ params }: Props) {
   const { slug } = await params;
   const i = industries.findIndex((x) => x.slug === slug);
   if (i < 0) notFound();
-  const ind = industries[i], next = industries[(i + 1) % industries.length];
+  const ind = industries[i];
+  const media = industryMedia[ind.slug];
+  const [g1, g2, g3] = media.gallery;
+
   return (
     <>
-      <PageHero kicker={`Products: ${ind.name}`} image={ind.image} title={ind.headline} sub={ind.d} />
+      <IndustryBanner name={ind.name} headline={ind.headline} sub={`For ${ind.short.charAt(0).toLowerCase()}${ind.short.slice(1)}.`} slides={media.banner} />
 
-      <Section>
-        <div className="grid items-center gap-12 lg:grid-cols-2">
+      {/* How we partner */}
+      <Section id="partner" className="scroll-mt-24">
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
-            <h2 className={`${h2} text-pd`}>How we partner with {ind.name.toLowerCase()}</h2>
-            {ind.overview.map((t) => <p key={t} className="mt-4 text-base leading-relaxed text-ink/75">{t}</p>)}
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-v">{ind.name}</p>
+            <h2 className={`${h2} mt-3 text-pd`}>How we partner</h2>
+            <p className={`${subhead} text-ink/70`}>{ind.overview[0]}</p>
+            <p className="mt-5 max-w-2xl leading-relaxed text-ink/60">{ind.overview[1]}</p>
           </div>
-          <Photo src={ind.image} alt={ind.name} className="h-80 w-full rounded-2xl shadow-xl md:h-96" />
+          <Card3D className="grid h-[420px] grid-cols-2 grid-rows-2 gap-4 md:h-[480px]">
+            <Photo src={g1.src} fallback={g1.fallback} alt={g1.label} className="row-span-2 h-full w-full rounded-[24px] shadow-xl" />
+            <Photo src={g2.src} fallback={g2.fallback} alt={g2.label} className="h-full w-full rounded-[24px] shadow-xl" />
+            <Photo src={g3.src} fallback={g3.fallback} alt={g3.label} className="h-full w-full rounded-[24px] shadow-xl" />
+          </Card3D>
         </div>
       </Section>
 
-      <Section className="bg-lav/70">
-        <Heading title="Challenges we help solve" sub={`Where ${ind.name.toLowerCase()} businesses most often ask for support.`} />
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {ind.challenges.map((c, k) => (
-            <div key={c.t} className="rounded-2xl border border-pd/10 bg-white p-7 shadow-sm">
-              <p className="text-sm font-bold text-v">{String(k + 1).padStart(2, "0")}</p>
-              <h3 className="mt-1 text-pd font-display text-xl font-bold leading-snug md:text-2xl">{c.t}</h3>
-              <p className="mt-2 text-base leading-relaxed text-ink/75">{c.d}</p>
-            </div>))}
+      {/* Capability slider, full width */}
+      {media.features && <FeatureSlider slides={media.features.slides} />}
+
+      {/* Challenges */}
+      <Section className="relative overflow-hidden bg-ink text-white">
+        <div aria-hidden className="pointer-events-none absolute -right-40 -top-40 h-[480px] w-[480px] rounded-full bg-v/30 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-40 -left-40 h-[420px] w-[420px] rounded-full bg-gold/10 blur-3xl" />
+        <div className="relative">
+          <Heading light title="Challenges we solve" sub={`Where ${ind.name.toLowerCase()} businesses most often ask for support.`} />
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+            {ind.challenges.map((c, k) => (
+              <CardSpotlight key={c.t} className="rounded-[24px] border border-white/10 bg-white/[0.04] p-7 transition duration-300 hover:-translate-y-1 hover:border-gold/40">
+                <span className="font-display text-sm font-semibold tabular-nums tracking-[0.3em] text-gold">{String(k + 1).padStart(2, "0")}</span>
+                <h3 className="mt-4 font-display text-xl font-semibold leading-snug text-white">{c.t}</h3>
+                <p className="mt-3 leading-relaxed text-white/60">{c.d}</p>
+              </CardSpotlight>))}
+          </div>
         </div>
       </Section>
 
-      <Section>
+      {/* What we offer: offline, online, supply and excellence programmes */}
+      <Section id="offer" className="scroll-mt-24 bg-lav/60">
         <Heading title="What we offer" sub="Offline and online presence, supply strategy, and the people and process excellence behind them." />
-        <GroupGrid groups={ind.groups} />
+        <OfferTabs groups={ind.groups} images={{ Offline: home.serviceExhibitions, Online: home.serviceMarketResearch, Supply: home.serviceProcurement, Excellence: home.serviceAudits }} />
       </Section>
 
-      <Section className="bg-lav/70">
-        <Heading title={`Programmes for ${ind.name.toLowerCase()}`} sub="Defined offerings with clear deliverables, shaped for this industry." />
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {ind.programmes.map((pr) => {
-            const p = products.find((x) => x.name === pr.t);
-            if (!p) return null;
-            return (
-              <article key={pr.t} className="flex flex-col overflow-hidden rounded-2xl border border-pd/10 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
-                <Photo src={p.image} alt={p.name} className="h-44 w-full" />
-                <div className="flex flex-1 flex-col p-7">
-                  <span className="text-sm font-bold text-gold">{p.pillar}</span>
-                  <h3 className="mt-1 text-pd font-display text-xl font-bold leading-snug md:text-2xl">{p.name}</h3>
-                  <p className="mt-3 text-base leading-relaxed text-ink/75">{pr.d}</p>
-                  <p className="mt-auto border-t border-pd/10 pt-4 text-base text-ink/70"><span className="font-semibold text-pd">You receive: </span>{p.out}</p>
-                </div>
-              </article>);
-          })}
-        </div>
+      {/* Programmes */}
+      <Section>
+        <Heading title="Programmes" sub={`Defined offerings with clear deliverables, shaped for ${ind.name.toLowerCase()}.`} />
+        <ProgrammeList items={ind.programmes.flatMap((pr) => {
+          const p = products.find((x) => x.name === pr.t);
+          return p ? [{ title: p.name, tag: p.pillar, d: pr.d, out: p.out, src: p.image, href: "/contact" }] : [];
+        })} />
       </Section>
 
-      <OutcomeBand text={ind.outcome} cta={{ href: "/contact", label: "Discuss your requirement" }} next={{ href: `/products/${next.slug}`, label: `Next: ${next.name}` }} />
     </>
   );
 }

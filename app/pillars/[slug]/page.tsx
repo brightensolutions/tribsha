@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import ArrowButton, { OutlineButton } from "@/components/ArrowButton";
 import { notFound } from "next/navigation";
 import PageHero from "@/components/PageHero";
-import { Section, Heading, h2 } from "@/components/Section";
+import { Section, Heading, h2, subhead } from "@/components/Section";
 import { pillars } from "@/lib/content";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -18,7 +18,7 @@ export default async function Pillar({ params }: Props) {
   const p = pillars[i], next = pillars[(i + 1) % pillars.length];
   return (
     <>
-      <PageHero kicker={p.verb} image={p.image} title={p.name} sub={`${p.line} ${p.intro}`} />
+      <PageHero crumb={p.name} parent={{ label: "Services", href: "/services" }} kicker={p.verb} image={p.image} title={p.name} sub={`${p.line} ${p.intro}`} />
       <Section>
         <Heading title="What we do" />
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -31,7 +31,7 @@ export default async function Pillar({ params }: Props) {
       </Section>
       <Section className="bg-pd text-white">
         <div className="flex flex-wrap items-center justify-between gap-8">
-          <div><h2 className={h2}>The outcome</h2><p className="mt-3 max-w-xl text-lg text-lav/85">{p.outcome}</p></div>
+          <div><h2 className={h2}>The outcome</h2><p className={`${subhead} text-lav/80`}>{p.outcome}</p></div>
           <div className="flex flex-wrap gap-4">
             <ArrowButton href="/contact" variant="gold">Join the tribe</ArrowButton>
             <OutlineButton href={`/pillars/${next.slug}`} variant="light">Next: {next.name}</OutlineButton>

@@ -1,6 +1,11 @@
-// TODO: replace these placeholders with TRIBSHA's real contact details.
 export const site = {
-  phone: "+91 00000 00000",
-  email: "hello@yourdomain.com",
-  address: "Your office address, City, State",
+  phone: "+91 90239 75186",
+  email: "tribshaexim@gmail.com",
+  // TODO: add TRIBSHA's profile links. WhatsApp uses the phone number above.
+  social: {
+    linkedin: "#",
+    instagram: "#",
+    youtube: "#",
+  },
 };
+export const whatsappLink = `https://wa.me/${site.phone.replace(/\D/g, "")}`;

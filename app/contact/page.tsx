@@ -5,19 +5,18 @@ import Form from "./Form";
 import { Section } from "@/components/Section";
 import { img } from "@/lib/images";
 import { site } from "@/lib/site";
-import { PhoneIcon, MailIcon, PinIcon } from "@/components/Icons";
+import { PhoneIcon, MailIcon } from "@/components/Icons";
 export const metadata: Metadata = { title: "Contact" };
 
 const info = [
   { label: "Phone", value: site.phone, href: `tel:${site.phone.replace(/\s/g, "")}`, Icon: PhoneIcon },
   { label: "Email", value: site.email, href: `mailto:${site.email}`, Icon: MailIcon },
-  { label: "Address", value: site.address, href: undefined, Icon: PinIcon },
 ];
 
 export default function Contact() {
   return (
     <>
-      <PageHero kicker="Contact" image={img.handshake} title="Join the tribe." sub="Membership is by selection and limited in number. Share your business and your aspiration, and we will be in touch." />
+      <PageHero crumb="Contact" kicker="Contact" image={img.handshake} title="Join the tribe." sub="Membership is by selection and limited in number. Share your business and your aspiration, and we will be in touch." />
       <Section>
         <div className="grid gap-14 md:grid-cols-2">
           <Form />

@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Products" };
 export default function Products() {
   return (
     <>
-      <PageHero kicker="Products" image={img.exhibition} title="What we do for agriculture, food processing and food and beverage." sub="Offline and online market growth, raw material and sourcing strategy, and the people and process excellence behind them." />
+      <PageHero crumb="Industries" kicker="Products" image={img.exhibition} title="What we do for agriculture, food processing and hospitality." sub="Offline and online market growth, raw material and sourcing strategy, and the people and process excellence behind them." />
       <Section id="industries">
         <Heading title="By industry" sub="Choose your industry to see how we partner with you on growth, supply and the business itself." />
         <div className="grid gap-6 lg:grid-cols-3">

@@ -27,12 +27,10 @@ export default function TribeStatement() {
             SCALABILITY
           </span>
           <span>HONOURING</span>
-          <span className="inline-flex items-center gap-2 text-gold">ASPIRATIONS
-            <svg aria-hidden className="h-[0.7em] w-[0.7em]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" /></svg>
-          </span>
+          <span className="text-gold">ASPIRATIONS</span>
         </motion.p>
 
-        <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-lav/80">A selected circle of enterprises, and a growth partner that moves the market and the business forward as one.</p>
+        <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-lav/80">A selected circle of enterprises, and a tribe that moves the market and the business forward as one.</p>
       </div>
     </section>
   );

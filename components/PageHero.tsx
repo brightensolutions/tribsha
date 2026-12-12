@@ -1,13 +1,35 @@
+import Link from "next/link";
 import { shell } from "./Section";
-export default function PageHero({ title, sub, kicker }: { title: string; sub: string; image?: string; kicker?: string }) {
+
+type Crumb = { label: string; href?: string };
+
+/**
+ * Minimal top-left breadcrumb that replaces the old page header band.
+ * The page title stays in the page as a hidden <h1> for search engines and screen readers.
+ */
+export default function PageHero({ title, sub, crumb, parent }: { title: string; sub?: string; image?: string; kicker?: string; crumb: string; parent?: Crumb }) {
+  const trail: Crumb[] = [{ label: "Home", href: "/" }, ...(parent ? [parent] : []), { label: crumb }];
   return (
-    <section className="relative isolate flex min-h-[220px] items-center overflow-hidden bg-[#FFF7E3] bg-gradient-to-r from-lav via-[#FFF7E3] to-[#F8E3B0] md:min-h-[320px]">
-      <div className={`${shell} w-full py-8`}>
-        {kicker && <p className="mb-2 text-xs font-bold uppercase tracking-wide text-p md:text-sm">{kicker}</p>}
-        <h1 className="font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-pd md:text-5xl">{title}</h1>
-        <p className="mt-3 max-w-3xl text-base leading-relaxed text-ink/85 md:mt-4 md:text-lg">{sub}</p>
-        <div className="mt-5 h-1 w-16 rounded bg-gold" />
-      </div>
-    </section>
+    <div className={`${shell} pt-6 md:pt-8`}>
+      <h1 className="sr-only">{title}</h1>
+      {sub && <p className="sr-only">{sub}</p>}
+      <nav aria-label="Breadcrumb">
+        <ol className="flex flex-wrap items-center gap-2 text-sm">
+          {trail.map((c, k) => {
+            const last = k === trail.length - 1;
+            return (
+              <li key={c.label} className="flex items-center gap-2">
+                {c.href && !last ? (
+                  <Link href={c.href} className="text-ink/45 transition hover:text-p">{c.label}</Link>
+                ) : (
+                  <span aria-current="page" className="font-semibold text-pd">{c.label}</span>
+                )}
+                {!last && <span aria-hidden className="text-gold">/</span>}
+              </li>
+            );
+          })}
+        </ol>
+      </nav>
+    </div>
   );
 }
