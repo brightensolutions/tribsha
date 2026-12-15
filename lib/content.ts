@@ -231,12 +231,12 @@ export const excellenceJourney = {
 // Founder shown on the About page. The section stays hidden until a name is filled in.
 // Photo: save it as /public/images/founder.webp (portrait, 4:5).
 export const founder = {
-  name: "Shashi Bhusan Singh",
+  name: "Shashi Singh",
   role: "Founder | TRIBSHA",
   credential: "Alumnus | IIM Visakhapatnam",
   statement: "Rooted in values. Connected by relationships. Driven by purpose. Committed to collective growth.",
   photo: true, // /public/images/founder.webp (4:5)
-  intro: "Shashi Bhusan Singh is an entrepreneur, business growth professional and relationship-driven leader who believes that true business success is measured not merely by financial growth, but by the value it creates for people, communities and society.",
+  intro: "Shashi Singh is an entrepreneur, business growth professional and relationship-driven leader who believes that true business success is measured not merely by financial growth, but by the value it creates for people, communities and society.",
   story: [
     { title: "Rooted in agriculture", text: "Coming from a family deeply rooted in agriculture, Shashi carries a strong emotional connection with India’s farming heritage. Growing up with an understanding of farmers’ lives and the realities of cultivation shaped his belief that nutrition, quality food and good products are not privileges, but fundamental rights of every Indian. A nation known for its agricultural richness, he believes, must empower its farmers, strengthen its agricultural ecosystem and ensure that quality reaches every household." },
     { title: "Shaped by India’s diversity", text: "His father’s distinguished career in the Indian paramilitary forces, with postings across the country, exposed him to India’s extraordinary diversity of languages, cultures, traditions and communities. This upbringing gave him a deep appreciation of inclusiveness, and the understanding that, despite our differences, India is beautifully connected through its people, values and shared aspirations." },
