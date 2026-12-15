@@ -9,12 +9,12 @@ import { ChevronIcon, MailIcon, MenuIcon, PhoneIcon, LinkedInIcon, InstagramIcon
 import { pillars, industries } from "@/lib/content";
 import { site, whatsappLink } from "@/lib/site";
 
-const links: [string, string][] = [["/", "Home"], ["/about", "About"], ["/services", "Services"], ["/products", "Industries"], ["/contact", "Contact"]];
+const links: [string, string][] = [["/", "Home"], ["/about", "About"], ["/services", "Services"], ["/industries", "Industries"], ["/contact", "Contact"]];
 
 type Item = { href: string; name: string };
 const menus: Record<string, Item[]> = {
   "/services": pillars.map((x) => ({ href: `/services/${x.slug}`, name: x.name })),
-  "/products": industries.map((x) => ({ href: `/products/${x.slug}`, name: x.name })),
+  "/industries": industries.map((x) => ({ href: `/industries/${x.slug}`, name: x.name })),
 };
 const socials = [
   { label: "LinkedIn", href: site.social.linkedin, Icon: LinkedInIcon },

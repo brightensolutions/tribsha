@@ -102,7 +102,7 @@ export default function IndustryCarousel({ interval = 9000 }: { interval?: numbe
                     <p key="d" className="mt-4 text-base leading-relaxed text-ink/60">{cur.d}</p>,
                     <Link
                       key="l"
-                      href={`/products/${cur.slug}`}
+                      href={`/industries/${cur.slug}`}
                       className="group mt-8 inline-flex items-center gap-3 rounded-full bg-pd py-2 pl-6 pr-2 text-sm font-semibold text-white transition hover:bg-p"
                     >
                       Explore {cur.name.toLowerCase()}

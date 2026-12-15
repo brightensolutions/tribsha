@@ -17,7 +17,7 @@ const copy: Record<string, { title: string; sub: string }> = {
 const slides: Slide[] = [
   { kicker: "TRIBSHA", title: "Where aspirations find their tribe.", sub: "A circle of owners, leaders and enablers who carry ambitious businesses further than any could go alone.", href: "/contact", cta: "Join the tribe", image: img.hero1, fallback: img.hero },
   ...pillars.map((p, k) => ({ kicker: `${p.verb} · ${p.name}`, ...copy[p.slug], href: `/services/${p.slug}`, cta: "Read more", image: [img.hero2, img.hero3, img.hero4][k], fallback: p.image })),
-  { kicker: "Industries", title: "From the field to the table.", sub: "Agriculture, food processing and hospitality, scaled together.", href: "/products", cta: "Read more", image: img.hero5, fallback: img.farm },
+  { kicker: "Industries", title: "From the field to the table.", sub: "Agriculture, food processing and hospitality, scaled together.", href: "/industries", cta: "Read more", image: img.hero5, fallback: img.farm },
 ];
 
 export default function Home() {

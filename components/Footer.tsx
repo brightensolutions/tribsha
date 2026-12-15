@@ -5,7 +5,7 @@ import { ArrowIcon, MailIcon, PhoneIcon } from "./Icons";
 import { pillars, industries } from "@/lib/content";
 import { site } from "@/lib/site";
 
-const nav: [string, string][] = [["/", "Home"], ["/about", "About"], ["/services", "Services"], ["/products", "Products"], ["/contact", "Contact"]];
+const nav: [string, string][] = [["/", "Home"], ["/about", "About"], ["/services", "Services"], ["/industries", "Industries"], ["/contact", "Contact"]];
 const label = "text-xs font-bold uppercase tracking-[0.18em] text-v";
 const link = "text-[15px] leading-snug text-ink/75 transition hover:text-p";
 
@@ -45,8 +45,8 @@ export default function Footer() {
           </div>
 
           <div className="col-span-2 grid content-start gap-2 md:col-span-1 md:gap-3">
-            <p className={label}>Our products</p>
-            {industries.map((x) => <Link key={x.slug} href={`/products/${x.slug}`} className={link}>{x.name}</Link>)}
+            <p className={label}>Our industries</p>
+            {industries.map((x) => <Link key={x.slug} href={`/industries/${x.slug}`} className={link}>{x.name}</Link>)}
           </div>
         </div>
 

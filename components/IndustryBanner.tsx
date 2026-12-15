@@ -45,7 +45,7 @@ export default function IndustryBanner({ name, headline, sub, slides, interval =
       <nav aria-label="Breadcrumb" className={`${shell} pt-6 md:pt-8`}>
         <ol className="flex flex-wrap items-center gap-2 text-sm">
           <li className="flex items-center gap-2"><Link href="/" className="text-white/60 transition hover:text-gold">Home</Link><span aria-hidden className="text-gold">/</span></li>
-          <li className="flex items-center gap-2"><Link href="/products" className="text-white/60 transition hover:text-gold">Industries</Link><span aria-hidden className="text-gold">/</span></li>
+          <li className="flex items-center gap-2"><Link href="/industries" className="text-white/60 transition hover:text-gold">Industries</Link><span aria-hidden className="text-gold">/</span></li>
           <li><span aria-current="page" className="font-semibold text-white">{name}</span></li>
         </ol>
       </nav>

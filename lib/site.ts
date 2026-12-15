@@ -9,3 +9,15 @@ export const site = {
   },
 };
 export const whatsappLink = `https://wa.me/${site.phone.replace(/\D/g, "")}`;
+
+// Digital visiting card (/vcard)
+export const vcard = {
+  name: "Shashi Singh",
+  fullName: "Shashi Bhusan Singh",
+  title: "Founder",
+  org: "TRIBSHA",
+  credential: "Alumnus | IIM Visakhapatnam",
+  statement: "Rooted in values. Connected by relationships. Driven by purpose. Committed to collective growth.",
+  tagline: ["Connect", "Grow", "Govern"],
+  industries: ["Agriculture", "Food Processing", "Hospitality"],
+};

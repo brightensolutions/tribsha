@@ -3,7 +3,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CtaBanner from "@/components/CtaBanner";
-import HideOnHome from "@/components/HideOnHome";
+import HideOn from "@/components/HideOn";
 import FloatingActions from "@/components/FloatingActions";
 import "./globals.css";
 
@@ -17,7 +17,13 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={font.variable}>
-      <body className="square-images square-cards square-buttons"><Header /><main>{children}</main><HideOnHome><CtaBanner /></HideOnHome><Footer /><FloatingActions /></body>
+      <body className="square-images square-cards square-buttons">
+        {/* The digital visiting card (/vcard) is a standalone page without the site header, footer and buttons. */}
+        <HideOn paths={["/vcard"]}><Header /></HideOn>
+        <main>{children}</main>
+        <HideOn paths={["/", "/vcard"]}><CtaBanner /></HideOn>
+        <HideOn paths={["/vcard"]}><Footer /><FloatingActions /></HideOn>
+      </body>
     </html>
   );
 }

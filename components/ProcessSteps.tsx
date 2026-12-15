@@ -9,7 +9,7 @@ import { Card3D } from "./ui/3d-card";
 import { img, home } from "@/lib/images";
 
 const steps = [
-  { n: "01", t: "Understand your market and business", d: "We start with your customers and industry: market research, customer insight and an audit of how sales and operations work today.", href: "/products#industries", image: home.step1, fallback: img.strategy },
+  { n: "01", t: "Understand your market and business", d: "We start with your customers and industry: market research, customer insight and an audit of how sales and operations work today.", href: "/industries#industries", image: home.step1, fallback: img.strategy },
   { n: "02", t: "Connect you to the right markets", d: "New markets, alliances, exhibitions, franchise networks and online and offline marketing that open doors.", href: "/services/trade-network", image: home.step2, fallback: img.handshake },
   { n: "03", t: "Build the capability to deliver", d: "Strategy, procurement, contract farming, people alignment and process execution that turn reach into results.", href: "/services/enterprise-development", image: home.step3, fallback: img.team },
   { n: "04", t: "Govern it so growth lasts", d: "SOPs, policy, organisation design and strategic initiatives that keep performance consistent.", href: "/services/governance", image: home.step4, fallback: img.audit },
