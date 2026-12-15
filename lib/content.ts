@@ -234,6 +234,7 @@ export const founder = {
   name: "Shashi Bhusan Singh",
   role: "Founder | TRIBSHA",
   credential: "Alumnus | IIM Visakhapatnam",
+  statement: "Rooted in values. Connected by relationships. Driven by purpose. Committed to collective growth.",
   photo: true, // /public/images/founder.webp (4:5)
   intro: "Shashi Bhusan Singh is an entrepreneur, business growth professional and relationship-driven leader who believes that true business success is measured not merely by financial growth, but by the value it creates for people, communities and society.",
   story: [

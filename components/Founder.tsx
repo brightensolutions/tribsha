@@ -2,7 +2,8 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Photo from "./Photo";
-import { h2, shell } from "./Section";
+import LogoArrow from "./LogoArrow";
+import { shell } from "./Section";
 import { BackgroundBeams } from "./ui/background-beams";
 import { founder } from "@/lib/content";
 import { img } from "@/lib/images";
@@ -39,17 +40,17 @@ export default function Founder() {
             </div>
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">Our founder</p>
-              <h2 className={`${h2} mt-3 text-white`}>{founder.name}</h2>
-              <div className="mt-4 flex flex-wrap items-center gap-3">
-                <span className="text-sm font-semibold uppercase tracking-[0.2em] text-white/60">{founder.role}</span>
-                <span className="inline-flex items-center gap-2 border border-gold/50 bg-gold/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-gold">
-                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M2 9l10-5 10 5-10 5z" /><path d="M6 11v5c3 2 9 2 12 0v-5" /><path d="M22 9v6" /></svg>
-                  {founder.credential}
-                </span>
-              </div>
-              <p className="mt-7 max-w-2xl text-lg leading-relaxed text-lav/90 md:text-xl">{founder.intro}</p>
+              <blockquote className="mt-6 font-display text-2xl font-semibold leading-snug text-white md:text-3xl lg:text-[2.1rem]">
+                <span aria-hidden className="text-gold">“</span>{founder.statement}<span aria-hidden className="text-gold">”</span>
+              </blockquote>
+              <div className="mt-8 h-px w-full max-w-xl bg-white/15" />
+              <h2 className="mt-7 font-display text-2xl font-bold tracking-tight text-white md:text-3xl">{founder.name}</h2>
+              <p className="mt-3"><span className="inline-flex items-center gap-2 border border-gold/50 bg-gold/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M2 9l10-5 10 5-10 5z" /><path d="M6 11v5c3 2 9 2 12 0v-5" /><path d="M22 9v6" /></svg>
+                {founder.credential}
+              </span></p>
               <button type="button" onClick={toggle} aria-expanded={open} aria-controls="founder-story"
-                className="group mt-7 inline-flex items-center gap-2 border-b border-gold/60 pb-1 text-sm font-semibold uppercase tracking-[0.2em] text-gold transition hover:border-white hover:text-white">
+                className="group mt-8 inline-flex items-center gap-2 border-b border-gold/60 pb-1 text-sm font-semibold uppercase tracking-[0.2em] text-gold transition hover:border-white hover:text-white">
                 {open ? "Read less" : "Read more"}
                 <svg viewBox="0 0 24 24" className={`h-4 w-4 transition-transform duration-300 ${open ? "rotate-180" : "group-hover:translate-y-0.5"}`} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m6 9 6 6 6-6" /></svg>
               </button>
@@ -62,25 +63,40 @@ export default function Founder() {
           {open && (
             <motion.div id="founder-story" key="story" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}
               transition={{ duration: reduce ? 0 : 0.6, ease: [0.22, 1, 0.36, 1] }} className="overflow-hidden">
-              <div className="mt-14 grid gap-x-14 gap-y-12 md:grid-cols-2">
-                {founder.story.map((c, k) => (
-                  <article key={c.title} className="border-t border-pd/15 pt-7">
-                    <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-v"><span className="font-display text-sm tabular-nums text-gold">{String(k + 1).padStart(2, "0")}</span>His story</p>
-                    <h3 className="mt-3 font-display text-2xl font-semibold leading-snug text-pd">{c.title}</h3>
-                    <p className="mt-4 leading-relaxed text-ink/70">{c.text}</p>
-                  </article>))}
-              </div>
+              <div className="mx-auto mt-14 max-w-4xl">
+                <h3 className="font-display text-3xl font-bold tracking-tight text-pd md:text-[2.5rem] md:leading-tight">His story</h3>
+                <p className="mt-4 text-lg leading-relaxed text-ink/70">{founder.intro}</p>
 
-              <div className="mt-16 bg-lav/60 p-8 md:p-12">
-                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-v">The birth of TRIBSHA</p>
-                <p className="mt-4 max-w-3xl text-lg leading-relaxed text-ink/75">{founder.birth}</p>
-                <div className="mt-8 grid gap-5 md:grid-cols-3">
-                  {founder.pillars.map((p) => (
-                    <div key={p.title} className="border-t-2 border-gold bg-white p-6 shadow-sm">
-                      <h4 className="font-display text-lg font-semibold text-pd">{p.title}</h4>
-                      <p className="mt-2 text-[15px] leading-relaxed text-ink/65">{p.text}</p>
-                    </div>))}
-                </div>
+                <ol className="mt-12">
+                  {founder.story.map((c) => (
+                    <li key={c.title} className="grid grid-cols-[2.5rem_1fr] gap-x-6">
+                      <div className="flex flex-col items-center">
+                        <span className="mt-1.5 h-3.5 w-3.5 shrink-0 rounded-full border-2 border-gold bg-white" />
+                        <span className="w-px flex-1 bg-gold/40" />
+                        <LogoArrow dir="down" className="my-2 h-10 w-auto" />
+                      </div>
+                      <div className="pb-10">
+                        <h4 className="font-display text-xl font-semibold text-pd md:text-2xl">{c.title}</h4>
+                        <p className="mt-3 leading-relaxed text-ink/70">{c.text}</p>
+                      </div>
+                    </li>))}
+                  <li className="grid grid-cols-[2.5rem_1fr] gap-x-6">
+                    <div className="flex flex-col items-center">
+                      <span className="mt-1 h-5 w-5 shrink-0 rounded-full bg-gold ring-4 ring-gold/20" />
+                    </div>
+                    <div>
+                      <h4 className="font-display text-xl font-semibold text-pd md:text-2xl">The birth of TRIBSHA</h4>
+                      <p className="mt-3 leading-relaxed text-ink/70">{founder.birth}</p>
+                      <div className="mt-6 grid gap-4 md:grid-cols-3">
+                        {founder.pillars.map((p) => (
+                          <div key={p.title} className="border-t-2 border-gold bg-lav/60 p-5">
+                            <h5 className="font-display text-base font-semibold text-pd">{p.title}</h5>
+                            <p className="mt-2 text-sm leading-relaxed text-ink/65">{p.text}</p>
+                          </div>))}
+                      </div>
+                    </div>
+                  </li>
+                </ol>
               </div>
 
               <figure className="mx-auto mt-16 max-w-4xl text-center">
