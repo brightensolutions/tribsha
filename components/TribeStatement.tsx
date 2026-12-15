@@ -8,7 +8,7 @@ const rise = { initial: { opacity: 0, y: 40 }, whileInView: { opacity: 1, y: 0 }
 export default function TribeStatement() {
   return (
     <section className="relative overflow-hidden bg-ink text-white">
-      <BackgroundBeams />
+      <BackgroundBeams rising />
       <div className="absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full bg-v/30 blur-[120px]" />
       <div className="absolute -bottom-40 -left-40 h-[400px] w-[400px] rounded-full bg-v/20 blur-[120px]" />
       <div className={`${shell} relative py-14 text-center md:py-20`}>

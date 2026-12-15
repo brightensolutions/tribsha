@@ -16,7 +16,7 @@ export const pillars: Pillar[] = [
       { t: "Franchise network development", d: "Design and grow franchise and channel networks with consistent standards." },
       { t: "Market penetration", d: "Deepen presence in existing markets and turn reach into steady market growth." },
       { t: "Sustainable networking", d: "Relationships built to last, so every connection keeps creating value." },
-    ], outcome: "Stronger sales, healthier profitability and sustained turnover growth.",
+    ], outcome: "Customer loyalty, healthier profitability and sustained turnover growth.",
     overview: [
       "Trade Network is where the work begins: opening doors. Many capable businesses stall not because of their product or their effort, but because they lack the right markets, partners and visibility. We close that gap with structured market access, not one-off introductions.",
       "We work beside your sales team, not around it. Market entry, alliances, exhibitions, franchise networks and marketing are planned as one effort, so each activity feeds the next and every connection is pointed at sales, profitability and turnover.",
@@ -28,7 +28,7 @@ export const pillars: Pillar[] = [
       { t: "Sustain", d: "Review results with your sales team, deepen presence in each market and keep relationships productive." },
     ],
     fit: ["Businesses entering a new region or segment", "Producers and brands looking for distributors or franchise partners", "Enterprises whose sales have plateaued in existing markets", "Companies preparing for an exhibition or trade show"],
-    outcomes: ["A prioritised list of target markets and partners", "A consistent brand presence on the ground and online", "A growing channel network with shared standards", "Higher sales, healthier profitability and steady turnover growth"] },
+    outcomes: ["A prioritised list of target markets and partners", "A consistent brand presence on the ground and online", "A growing channel network with shared standards", "Customer loyalty, healthier profitability and steady turnover growth"] },
   { slug: "enterprise-development", verb: "Grow", name: "Enterprise Development", line: "The power of capabilities.", image: img.strategy,
     intro: "Ambition needs capability behind it. We strengthen strategy, leadership, people and processes so the enterprise can execute at a higher level.",
     items: [
@@ -201,7 +201,12 @@ export const excellenceDetail: Detail[] = [
   { t: "Foundations", d: "The structures that make performance repeatable: documented SOPs, clear policy, and an organisation design that fits the size and stage of the business.", chips: ["SOPs", "Policy", "Structure and organisation design"] },
 ];
 
-// Business growth and Business excellence: same cards on the home page and the About page.
+// "Modus operandi" section on the home page and the About page: growth cards, then excellence cards, as one flow.
+export const modusOperandi = {
+  title: "Modus operandi of TRIBSHA for growth & excellence",
+  sub: "Eight connected steps: we open markets and turn reach into returns, then build the people, process and foundations that make that growth last.",
+};
+// Business growth and Business excellence cards.
 export const growthJourney = {
   title: "Business growth",
   lead: "We work beside your sales effort to open new markets, build lasting networks and turn reach into turnover.",
@@ -226,10 +231,23 @@ export const excellenceJourney = {
 // Founder shown on the About page. The section stays hidden until a name is filled in.
 // Photo: save it as /public/images/founder.webp (portrait, 4:5).
 export const founder = {
-  name: "Shashi Singh",
+  name: "Shashi Bhusan Singh",
   role: "Founder | TRIBSHA",
-  tagline: "A business growth professional driven by relationships, opportunities and execution.",
-  bio: [] as string[], // optional extra paragraphs
-  quote: "My journey has been shaped by diverse experiences, industries and people. I believe in bringing the right stakeholders together, understanding ground-level realities and converting opportunities into structured, sustainable business outcomes.",
-  photo: true,         // photo: /public/images/founder.webp (4:5)
+  credential: "Alumnus | IIM Visakhapatnam",
+  photo: true, // /public/images/founder.webp (4:5)
+  intro: "Shashi Bhusan Singh is an entrepreneur, business growth professional and relationship-driven leader who believes that true business success is measured not merely by financial growth, but by the value it creates for people, communities and society.",
+  story: [
+    { title: "Rooted in agriculture", text: "Coming from a family deeply rooted in agriculture, Shashi carries a strong emotional connection with India’s farming heritage. Growing up with an understanding of farmers’ lives and the realities of cultivation shaped his belief that nutrition, quality food and good products are not privileges, but fundamental rights of every Indian. A nation known for its agricultural richness, he believes, must empower its farmers, strengthen its agricultural ecosystem and ensure that quality reaches every household." },
+    { title: "Shaped by India’s diversity", text: "His father’s distinguished career in the Indian paramilitary forces, with postings across the country, exposed him to India’s extraordinary diversity of languages, cultures, traditions and communities. This upbringing gave him a deep appreciation of inclusiveness, and the understanding that, despite our differences, India is beautifully connected through its people, values and shared aspirations." },
+    { title: "A heart of gold", text: "Often described as a person with a heart of gold, Shashi brings warmth, compassion and humility to his relationships. Integrity in conduct, empathy towards people, respect for every individual and an inclusive outlook are the values that guide both his personal and professional life." },
+    { title: "A journey across industries", text: "His professional journey spans agriculture, textile manufacturing, consulting, sales, operations, strategic partnerships and enterprise development. Working closely with entrepreneurs, farmers, management teams and industry stakeholders has strengthened his belief that sustainable growth needs more than opportunities: it needs the right relationships, strong systems, responsible governance and committed execution. An alumnus of the Indian Institute of Management Visakhapatnam, with a Post Graduate Certification in General Management, he combines practical industry experience with formal management learning." },
+  ],
+  birth: "This belief gave birth to TRIBSHA, the Tribe for Business Scalability, Honouring Aspirations. Through TRIBSHA, Shashi aspires to bring businesses, entrepreneurs and industry partners together through three interconnected pillars.",
+  pillars: [
+    { title: "Trade Network", text: "Creating meaningful connections and facilitating opportunities for collaborative business growth." },
+    { title: "Enterprise Development", text: "Enabling businesses to strengthen their people, processes, systems and growth capabilities." },
+    { title: "Governance", text: "Building a culture of integrity, accountability, transparency and responsible business practices." },
+  ],
+  conviction: "Business should create prosperity, relationships should create trust, and growth should create value beyond oneself.",
+  commitment: "Through TRIBSHA, he is committed to building an ecosystem where aspirations find direction, relationships create opportunities and enterprises grow with purpose, integrity and inclusiveness.",
 };

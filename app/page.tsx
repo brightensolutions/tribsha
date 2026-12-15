@@ -1,12 +1,12 @@
 import HeroSlider, { type Slide } from "@/components/HeroSlider";
 import TribeStatement from "@/components/TribeStatement";
 import ProcessSteps from "@/components/ProcessSteps";
-import MarketJourney from "@/components/MarketJourney";
+import ModusOperandi from "@/components/ModusOperandi";
 import ServiceShowcase from "@/components/ServiceShowcase";
 import { Section, Heading } from "@/components/Section";
 import { HoverEffect } from "@/components/ui/card-hover-effect";
 import IndustryCarousel from "@/components/IndustryCarousel";
-import { pillars, growthJourney, excellenceJourney } from "@/lib/content";
+import { pillars, growthJourney, excellenceJourney, modusOperandi } from "@/lib/content";
 import { img, home } from "@/lib/images";
 
 const copy: Record<string, { title: string; sub: string }> = {
@@ -32,12 +32,8 @@ export default function Home() {
 
       <TribeStatement />
 
-      <Section>
-        <MarketJourney {...growthJourney} />
-      </Section>
-
-      <Section className="bg-lav/60">
-        <MarketJourney {...excellenceJourney} />
+      <Section id="modus-operandi">
+        <ModusOperandi {...modusOperandi} rows={[{ label: "Growth", points: growthJourney.points }, { label: "Excellence", points: excellenceJourney.points }]} />
       </Section>
 
       <ProcessSteps />
