@@ -29,7 +29,7 @@ export default function About() {
                   <p className="mt-2 text-[11px] font-semibold uppercase leading-snug tracking-[0.18em] text-ink/50">{l}</p>
                 </div>))}
               <div className="col-span-2 mt-5 !border-l-0 border-t border-pd/10 pt-5 sm:col-span-1 sm:mt-0 sm:!border-l sm:border-t-0 sm:px-4 sm:pt-0">
-                <p className="bg-gradient-to-r from-pd via-v to-gold bg-clip-text pr-1 font-display text-3xl font-semibold italic leading-[1.2] tracking-tight text-transparent sm:text-[1.65rem] lg:text-3xl">Exclusive</p>
+                <p className="inline-block bg-gradient-to-r from-pd via-v to-gold bg-clip-text pr-1 font-display text-3xl font-semibold italic leading-[1.2] tracking-tight text-transparent sm:text-[1.65rem] lg:text-3xl">Exclusive</p>
                 <p className="mt-2 text-[11px] font-semibold uppercase leading-snug tracking-[0.18em] text-ink/50">Engagement</p>
               </div>
             </div>
