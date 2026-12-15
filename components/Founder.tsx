@@ -2,7 +2,6 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Photo from "./Photo";
-import LogoArrow from "./LogoArrow";
 import { shell } from "./Section";
 import { BackgroundBeams } from "./ui/background-beams";
 import { founder } from "@/lib/content";
@@ -72,8 +71,7 @@ export default function Founder() {
                     <li key={c.title} className="grid grid-cols-[2.5rem_1fr] gap-x-6">
                       <div className="flex flex-col items-center">
                         <span className="mt-1.5 h-3.5 w-3.5 shrink-0 rounded-full border-2 border-gold bg-white" />
-                        <span className="w-px flex-1 bg-gold/40" />
-                        <LogoArrow dir="down" className="my-2 h-10 w-auto" />
+                        <span className="mt-2 w-px flex-1 bg-gold/40" />
                       </div>
                       <div className="pb-10">
                         <h4 className="font-display text-xl font-semibold text-pd md:text-2xl">{c.title}</h4>

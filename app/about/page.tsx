@@ -48,12 +48,13 @@ export default function About() {
           <CardSpotlight className="rounded-[28px] bg-ink p-8 text-white lg:col-span-7 md:p-10">
             <div aria-hidden className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-v/40 blur-3xl" />
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">The journey we walk with you</p>
-            <ol className="relative mt-10 grid grid-cols-5">
-              <span aria-hidden className="absolute left-[10%] right-[10%] top-[15px] h-px bg-gradient-to-r from-gold via-gold/60 to-gold/20" />
+            <ol className="relative mt-8 grid grid-cols-5 sm:mt-10">
+              {/* On phones the labels alternate above and below the line so they never collide */}
+              <span aria-hidden className="absolute left-[10%] right-[10%] top-1/2 h-px bg-gradient-to-r from-gold via-gold/60 to-gold/20 sm:top-[15px]" />
               {journey.map((j, k) => (
-                <li key={j} className="relative flex flex-col items-center text-center">
-                  <span className={`grid h-8 w-8 place-items-center rounded-full text-xs font-bold tabular-nums ring-4 ring-ink ${k === journey.length - 1 ? "bg-gold text-pd" : "border border-gold/60 bg-ink text-gold"}`}>{String(k + 1).padStart(2, "0")}</span>
-                  <span className="mt-4 text-xs font-semibold leading-tight text-white/85 sm:text-sm">{j}</span>
+                <li key={j} className="relative flex h-24 flex-col items-center justify-center sm:h-auto sm:justify-start sm:text-center">
+                  <span className={`relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full text-xs font-bold tabular-nums ring-4 ring-ink ${k === journey.length - 1 ? "bg-gold text-pd" : "border border-gold/60 bg-ink text-gold"}`}>{String(k + 1).padStart(2, "0")}</span>
+                  <span className={`absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-xs font-semibold leading-tight text-white/85 sm:static sm:mt-4 sm:translate-x-0 sm:whitespace-normal md:text-sm ${k % 2 ? "top-0" : "bottom-0"}`}>{j}</span>
                 </li>))}
             </ol>
           </CardSpotlight>
