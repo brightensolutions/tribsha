@@ -22,14 +22,14 @@ export default function About() {
             <h2 className={`${h2} mt-3 text-pd`}>A tribe built for growth</h2>
             <p className={`${subhead} text-ink/70`}>TRIBSHA stands for Tribe for Business Scalability, Honouring Aspirations. We are business owners, professionals and enablers who create value beyond individual effort.</p>
             <p className="mt-5 max-w-2xl leading-relaxed text-ink/65">Growth here is not measured by size alone, but by the strength of relationships, the quality of decisions and the maturity of the enterprise. Members and partners bring markets, expertise and relationships to the table, so every engagement draws on the whole tribe, not a single adviser.</p>
-            <div className="mt-8 grid max-w-xl grid-cols-3 divide-x divide-pd/10 border-y border-pd/10 py-5">
+            <div className="mt-8 grid max-w-xl grid-cols-2 divide-x divide-pd/10 border-y border-pd/10 py-5 sm:grid-cols-3">
               {[["15+", "Years of experience"], ["25+", "Subject matter expertise"]].map(([n, l]) => (
                 <div key={l} className="px-4 first:pl-0">
                   <p className="font-display text-4xl font-semibold tracking-tight text-pd">{n}</p>
                   <p className="mt-2 text-[11px] font-semibold uppercase leading-snug tracking-[0.18em] text-ink/50">{l}</p>
                 </div>))}
-              <div className="px-4">
-                <p className="bg-gradient-to-r from-pd via-v to-gold bg-clip-text font-display text-3xl font-semibold italic leading-[1.2] tracking-tight text-transparent">Exclusive</p>
+              <div className="col-span-2 mt-5 !border-l-0 border-t border-pd/10 pt-5 sm:col-span-1 sm:mt-0 sm:!border-l sm:border-t-0 sm:px-4 sm:pt-0">
+                <p className="bg-gradient-to-r from-pd via-v to-gold bg-clip-text pr-1 font-display text-3xl font-semibold italic leading-[1.2] tracking-tight text-transparent sm:text-[1.65rem] lg:text-3xl">Exclusive</p>
                 <p className="mt-2 text-[11px] font-semibold uppercase leading-snug tracking-[0.18em] text-ink/50">Engagement</p>
               </div>
             </div>

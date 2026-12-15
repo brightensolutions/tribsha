@@ -38,3 +38,6 @@ body{@apply bg-iv text-ink font-sans antialiased}
 .square-buttons button .rotate-45.rounded-full{--tw-rotate:0deg}
 .square-buttons button .rotate-45.rounded-full svg{transform:rotate(45deg)}
 .square-buttons [role="tablist"].rounded-full{border-radius:0!important}
+
+/* Never let the page scroll sideways on phones (clip keeps the sticky header working). */
+html,body{overflow-x:clip}
