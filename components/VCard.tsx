@@ -51,32 +51,42 @@ export default function VCard() {
         className="mt-6 w-full max-w-[680px] cursor-pointer outline-none [perspective:1800px] focus-visible:ring-2 focus-visible:ring-gold">
         <div className={`relative w-full transition-transform duration-700 ease-out [transform-style:preserve-3d] ${back ? "[transform:rotateY(180deg)]" : ""}`}>
 
-          {/* Back: photo, statement and details */}
-          <div className={`${face} relative [transform:rotateY(180deg)]`}>
+          {/* Back: name, statement, contact details and industries */}
+          <div className={`${face} relative overflow-hidden [transform:rotateY(180deg)]`}>
             <div aria-hidden className="h-1.5 bg-gradient-to-r from-pd via-v to-gold" />
-            <div className="grid gap-6 p-6 sm:grid-cols-[180px_1fr] sm:gap-8 sm:p-9">
-              <div className="relative mx-auto w-40 sm:mx-0 sm:w-full">
-                <div aria-hidden className="absolute inset-0 translate-x-2 translate-y-2 border border-gold/70" />
-                <Image src="/images/founder.webp" alt={vcard.fullName} width={1079} height={1349} className="relative aspect-[4/5] w-full object-cover object-top" />
-              </div>
-              <div className="text-center sm:text-left">
-                <p className="font-display text-3xl font-bold tracking-tight text-pd">{vcard.name}</p>
-                <p className={`mt-1 text-sm font-semibold uppercase tracking-[0.25em] ${goldText}`}>{vcard.title}, {vcard.org}</p>
-                <p className={`mt-4 inline-flex items-center gap-2 whitespace-nowrap border border-gold/60 bg-gold/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] sm:text-[11px] ${goldText}`}>
+            {/* Faint logo watermark for depth */}
+            <Image src="/logo.png" alt="" aria-hidden width={1400} height={416} className="pointer-events-none absolute -right-16 top-10 hidden h-auto w-[26rem] opacity-[0.05] sm:block" />
+
+            <div className="relative px-6 pb-6 pt-8 text-center sm:px-10 sm:pb-8 sm:pt-10 sm:text-left">
+              <div className="flex flex-col items-center gap-5 sm:flex-row sm:items-start sm:justify-between">
+                <div>
+                  <p className="font-display text-[2rem] font-bold leading-tight tracking-tight text-pd sm:text-4xl">{vcard.name}</p>
+                  <p className={`mt-1.5 text-xs font-semibold uppercase tracking-[0.3em] sm:text-sm ${goldText}`}>{vcard.title}, {vcard.org}</p>
+                </div>
+                <p className={`inline-flex items-center gap-2 whitespace-nowrap border border-gold/60 bg-gold/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] sm:mt-1 sm:text-[11px] ${goldText}`}>
                   <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M2 9l10-5 10 5-10 5z" /><path d="M6 11v5c3 2 9 2 12 0v-5" /><path d="M22 9v6" /></svg>
                   {vcard.credential}
                 </p>
-                <blockquote className="mt-5 border-gold text-[15px] italic leading-relaxed text-ink/75 sm:border-l-2 sm:pl-4">
-                  <span aria-hidden className={`font-display text-xl leading-none ${goldText}`}>“</span>{vcard.statement}<span aria-hidden className={`font-display text-xl leading-none ${goldText}`}>”</span>
-                </blockquote>
               </div>
+              <div aria-hidden className="mx-auto mt-6 h-px w-16 bg-gold sm:mx-0" />
+              <blockquote className="mt-5 max-w-xl text-[15px] italic leading-relaxed text-ink/75 sm:text-base">
+                <span aria-hidden className={`font-display text-2xl leading-none ${goldText}`}>“</span>{vcard.statement}<span aria-hidden className={`font-display text-2xl leading-none ${goldText}`}>”</span>
+              </blockquote>
             </div>
-            <div className="grid gap-3 border-t border-pd/10 bg-lav/50 px-6 py-5 text-sm sm:grid-cols-[auto_1fr] sm:items-center sm:gap-x-8 sm:px-9">
-              <div className="grid gap-1.5">
-                <p className="flex items-center gap-3"><span className={`w-4 text-xs font-bold ${goldText}`}>M</span><span className="text-ink">{site.phone}</span></p>
-                <p className="flex items-center gap-3 break-all"><span className={`w-4 text-xs font-bold ${goldText}`}>E</span><span className="text-ink">{site.email}</span></p>
-              </div>
-              <p className="flex flex-wrap text-[11px] font-semibold uppercase tracking-[0.16em] text-pd/80 sm:justify-end">{sep(vcard.industries, goldText)}</p>
+
+            {/* Contact details */}
+            <div className="relative border-t border-pd/10 px-6 py-5 text-sm sm:px-10">
+             <div className="mx-auto grid w-fit gap-3 sm:mx-0 sm:w-auto sm:grid-cols-2">
+              <p className="flex items-center gap-3"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-pd text-gold"><PhoneIcon className="h-3.5 w-3.5" /></span><span className="font-medium text-ink">{site.phone}</span></p>
+              <p className="flex items-center gap-3 sm:justify-end"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-pd text-gold"><MailIcon className="h-3.5 w-3.5" /></span><span className="font-medium text-ink">{site.email}</span></p>
+             </div>
+            </div>
+
+            {/* Industries: three equal columns, so they line up on every screen */}
+            <div className="relative grid grid-cols-3 border-t border-pd/10 bg-lav/60">
+              {vcard.industries.map((t, k) => (
+                <p key={t} className={`flex items-center justify-center px-2 py-4 text-center text-[10px] font-semibold uppercase leading-snug tracking-[0.14em] text-pd sm:text-xs sm:tracking-[0.2em] ${k ? "border-l border-pd/10" : ""}`}>{t}</p>
+              ))}
             </div>
           </div>
 
