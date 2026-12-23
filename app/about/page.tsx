@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Photo from "@/components/Photo";
 import PageHero from "@/components/PageHero";
@@ -96,6 +97,24 @@ export default function About() {
 
       <Section id="modus-operandi">
         <ModusOperandi {...modusOperandi} rows={[{ label: "Growth", points: growthJourney.points }, { label: "Excellence", points: excellenceJourney.points }]} />
+      </Section>
+
+      {/* GST registration */}
+      <Section id="registration" className="bg-lav/60">
+        <Heading title="GST registration" sub="TRIBSHA EXIM LLP is registered under the Goods and Services Tax, Government of India." />
+        <div className="grid items-center gap-10 lg:grid-cols-[1fr_420px] lg:gap-16">
+          <dl className="grid gap-px overflow-hidden bg-pd/10 ring-1 ring-pd/10 sm:grid-cols-2">
+            {([["GSTIN", "24ABBFT3245J1Z8"], ["Legal name", "TRIBSHA EXIM LLP"], ["Constitution", "Limited Liability Partnership"], ["Type of registration", "Regular"], ["State", "Gujarat"], ["Valid from", "22 December 2026"]] as const).map(([k, v]) => (
+              <div key={k} className="bg-white p-6">
+                <dt className="text-xs font-semibold uppercase tracking-[0.2em] text-[#A8741C]">{k}</dt>
+                <dd className={`mt-2 font-display text-lg font-semibold text-pd ${k === "GSTIN" ? "tracking-wider" : ""}`}>{v}</dd>
+              </div>))}
+          </dl>
+          <a href="/images/gst-certificate.webp" target="_blank" rel="noopener noreferrer" className="group relative mx-auto block w-full max-w-[420px] bg-white p-3 shadow-[0_30px_60px_-30px_rgba(44,18,61,0.5)] ring-1 ring-pd/10 transition duration-300 hover:-translate-y-1">
+            <Image src="/images/gst-certificate.webp" alt="GST registration certificate (Form GST REG-06) of TRIBSHA EXIM LLP, GSTIN 24ABBFT3245J1Z8" width={562} height={744} className="h-auto w-full" />
+            <span className="mt-3 block text-center text-xs font-semibold uppercase tracking-[0.2em] text-pd/60 transition group-hover:text-pd">View full certificate</span>
+          </a>
+        </div>
       </Section>
     </>
   );

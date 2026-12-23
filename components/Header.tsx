@@ -57,7 +57,11 @@ export default function Header() {
       </div>
 
       <div className={`${shell} flex h-20 items-center justify-between gap-6`}>
-        <Link href="/" aria-label="TRIBSHA home" className="shrink-0"><Image src="/logo.png" alt="TRIBSHA: Tribe for Business Scalability Honouring Aspirations" width={1400} height={416} priority className="h-11 w-auto md:h-14" /></Link>
+        <Link href="/" aria-label="TRIBSHA home" className="flex shrink-0 items-center gap-3 md:gap-4">
+          <Image src="/images/saraswati.webp" alt="Goddess Saraswati" width={419} height={717} priority className="h-12 w-auto md:h-16" />
+          <span aria-hidden className="h-9 w-px bg-gold/60 md:h-11" />
+          <Image src="/logo.png" alt="TRIBSHA: Tribe for Business Scalability Honouring Aspirations" width={1400} height={416} priority className="h-11 w-auto md:h-14" />
+        </Link>
 
         <div className="hidden h-full flex-1 md:flex">
           <nav aria-label="Main" className="flex flex-1 items-center justify-end gap-7 lg:gap-9">
