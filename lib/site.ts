@@ -1,6 +1,7 @@
 export const site = {
   phone: "+91 90239 75186",
   email: "tribshaexim@gmail.com",
+  gstin: "24ABBFT3245J1Z8",
   // TODO: add TRIBSHA's profile links. WhatsApp uses the phone number above.
   social: {
     linkedin: "#",
