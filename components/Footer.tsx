@@ -34,10 +34,10 @@ export default function Footer() {
             </div>
             <div>
               <p className={label}>GSTIN</p>
-              <Link href="/about#registration" className="mt-1 flex items-center gap-2 text-[15px] tracking-wide text-ink/80 transition hover:text-p md:mt-2">
+              <p className="mt-1 flex items-center gap-2 text-[15px] tracking-wide text-ink/80 md:mt-2">
                 <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-gold" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" /><path d="m9 12 2 2 4-4" /></svg>
                 {site.gstin}
-              </Link>
+              </p>
             </div>
           </div>
 
